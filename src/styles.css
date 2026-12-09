@@ -186,6 +186,6 @@
 }
 
 @utility hero-spacing {
-  padding-top: clamp(2.5rem, 10vh, 7rem);
+  padding-top: clamp(7.5rem, 18vh, 10rem);
   padding-bottom: clamp(8rem, 18vh, 12rem);
 }

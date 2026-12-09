@@ -25,7 +25,7 @@ export function LegalPage({
       <SiteHeader />
       <main>
         <div className="bg-ink text-ink-foreground">
-          <div className="mx-auto max-w-4xl px-5 py-16 lg:px-8 lg:py-24">
+          <div className="mx-auto max-w-4xl px-5 pb-16 pt-32 lg:px-8 lg:pb-24 lg:pt-36">
             <p className="eyebrow text-mint">{SITE.name}</p>
             <h1 className="mt-4 font-display text-5xl leading-[1.02] sm:text-7xl">{title}</h1>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm">

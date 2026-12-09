@@ -8,6 +8,7 @@ const styles = {
   ember:
     "bg-ember text-ember-foreground hover:brightness-105 shadow-soft",
   primary: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-soft",
+  aqua: "bg-aqua text-aqua-foreground hover:brightness-105",
   light: "bg-ink-foreground text-ink hover:bg-ink-foreground/90",
   outlineLight:
     "border border-ink-foreground/40 text-ink-foreground hover:bg-ink-foreground/10",

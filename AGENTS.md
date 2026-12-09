@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All colours, gradients, shadows and fonts are tokens in `src/styles.css` (ink / mint / ember / sand surfaces on top of the shadcn set); components never use raw colour utilities. Why: one place to restyle the brand.
+- Page photos are Lovable CDN assets: only the `src/assets/*.asset.json` pointers are committed, imported and read via `.url`. Why: keeps binaries out of the repo.
+- Contact details live only in `src/lib/site.ts`. Why: header, footer and policy pages must never disagree.
+- The audit form's fields and allowed options live in `src/lib/audit-schema.ts`, shared by the form and `submitAuditRequest`; the server function inserts with the admin client and the `audit_requests` table has no public policies. Why: visitors may submit but never read enquiries.
+- Legal pages are data (`LegalBlock[]`) rendered by `src/components/legal-page.tsx`; copy is kept verbatim from the client's document. Why: legal text must not be paraphrased.
+- Every "audit" button uses `AuditLink` (`/#audit`). Why: one destination for all lead CTAs.

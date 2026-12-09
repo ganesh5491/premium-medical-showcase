@@ -16,20 +16,20 @@ const nav = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5">
+      <div className="mx-auto grid min-h-18 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-5 xl:flex xl:justify-between lg:px-8">
+        <Link to="/" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <BrandMark className="shrink-0" />
-          <span className="truncate font-display text-2xl leading-none text-foreground">
+          <span className="font-display text-base leading-tight text-foreground sm:text-xl xl:whitespace-nowrap xl:text-2xl">
             {SITE.name}
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden shrink-0 items-center gap-6 xl:flex">
           {nav.map((item) => (
             <Link
               key={item.hash}
               to="/"
               hash={item.hash}
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+              className="whitespace-nowrap text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
             >
               {item.label}
             </Link>

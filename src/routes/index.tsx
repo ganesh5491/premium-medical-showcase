@@ -248,13 +248,13 @@ function Index() {
           />
           <div className="absolute inset-0 -z-10 bg-ink/55 lg:hidden" />
           <div className="absolute inset-0 -z-10 bg-gradient-ink" />
-          <div className={cn(shell, "pt-20 pb-36 sm:pt-28 lg:pt-36 lg:pb-48")}>
-            <div className="max-w-2xl">
+          <div className={cn(shell, "hero-spacing")}>
+            <div className="max-w-2xl lg:max-w-[58%] xl:max-w-2xl">
               <p className="eyebrow inline-flex items-center gap-3 text-mint">
                 <span className="h-px w-10 bg-mint" />
                 Healthcare Digital Growth Partner
               </p>
-              <h1 className="mt-6 font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-6 font-display title-large">
                 Helping Hospitals &amp; Clinics Attract More{" "}
                 <em className="text-mint">Qualified Patient Enquiries.</em>
               </h1>
@@ -274,7 +274,7 @@ function Index() {
                   </span>
                 ))}
               </div>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-7 flex flex-col items-start gap-3 xl:flex-row">
                 <AuditLink>Get Your Free Healthcare Growth Audit</AuditLink>
                 <a href={SITE.phoneHref} className={ctaClass("outlineLight")}>
                   <Phone className="size-4 shrink-0" />
@@ -335,7 +335,7 @@ function Index() {
             </div>
             <div>
               <p className="eyebrow text-ember">The problem</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 font-display title-section">
                 Getting Website Visitors But Not Enough Patient Enquiries?
               </h2>
               <p className="mt-5 max-w-xl text-lg text-muted-foreground">
@@ -368,7 +368,7 @@ function Index() {
             <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="eyebrow text-primary">Our healthcare marketing solutions</p>
-                <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                <h2 className="mt-4 font-display title-section">
                   Everything Your Hospital Needs to Grow Digitally.
                 </h2>
               </div>
@@ -410,7 +410,7 @@ function Index() {
                 <span className="grid size-14 place-items-center self-end rounded-full bg-mint text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
                   <ArrowUpRight className="size-6" />
                 </span>
-                <span className="max-w-xl font-display text-5xl leading-[1.02] sm:text-6xl">
+                <span className="max-w-xl font-display title-large">
                   Discuss Your Hospital's Growth Strategy
                 </span>
               </Link>
@@ -423,7 +423,7 @@ function Index() {
           <div className={shell}>
             <div className="max-w-3xl">
               <p className="eyebrow text-mint">Who we work with</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 font-display title-section">
                 Specialized Digital Marketing for Healthcare Businesses.
               </h2>
               <p className="mt-5 text-lg text-ink-foreground/70">
@@ -467,7 +467,7 @@ function Index() {
           <div className={cn(shell, "grid gap-14 lg:grid-cols-2 lg:gap-20")}>
             <div className="lg:sticky lg:top-28 lg:self-start">
               <p className="eyebrow text-primary">Our strategic approach</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
+              <h2 className="mt-4 font-display title-section">
                 More Than Advertising. A Complete Patient Acquisition Strategy.
               </h2>
               <p className="mt-5 text-lg text-muted-foreground">
@@ -507,11 +507,11 @@ function Index() {
           <div className={shell}>
             <div className="mx-auto max-w-3xl text-center">
               <p className="eyebrow text-primary">Why {SITE.name}?</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+              <h2 className="mt-4 font-display title-section">
                 A Healthcare Growth Partner That Understands Your Business.
               </h2>
             </div>
-            <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1fr_22rem_1fr]">
+            <div className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
               <ul className="space-y-9 lg:text-right">
                 {reasons.slice(0, 3).map((r) => (
                   <li key={r.title}>
@@ -548,7 +548,7 @@ function Index() {
             <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="eyebrow text-primary">Our clients</p>
-                <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+                <h2 className="mt-4 font-display title-section">
                   Trusted by Healthcare Businesses. Driven by Growth.
                 </h2>
               </div>
@@ -589,7 +589,7 @@ function Index() {
                 </li>
               ))}
             </ul>
-            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-border pt-8 sm:flex-row sm:items-center">
+            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-border pt-8 xl:flex-row xl:items-center">
               <p className="font-display text-3xl leading-tight text-foreground">
                 Want to be our next healthcare growth partner?
               </p>
@@ -613,7 +613,7 @@ function Index() {
           <div className="absolute inset-0 -z-10 bg-ink/65" />
           <div className={cn(shell, "grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
             <div>
-              <h2 className="font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+              <h2 className="font-display title-large">
                 Ready to Grow Your Hospital or Clinic?
               </h2>
               <p className="mt-6 max-w-lg text-lg text-ink-foreground/80">
@@ -642,7 +642,7 @@ function Index() {
           <div className={cn(shell, "grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16")}>
             <div>
               <p className="eyebrow text-ember">Free growth audit</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
+              <h2 className="mt-4 font-display title-section">
                 Request Your Free Healthcare Growth Audit
               </h2>
               <p className="mt-5 text-lg font-semibold text-foreground/80">
@@ -667,7 +667,7 @@ function Index() {
           <div className={cn(shell, "grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20")}>
             <div>
               <p className="eyebrow text-primary">FAQs</p>
-              <h2 className="mt-4 font-display text-4xl leading-[1.05] sm:text-5xl">
+              <h2 className="mt-4 font-display title-section">
                 Frequently Asked Questions
               </h2>
               <img
@@ -706,7 +706,7 @@ function Index() {
           />
           <div className="absolute inset-0 -z-10 bg-ink/70" />
           <div className={cn(shell, "flex flex-col items-center")}>
-            <h2 className="max-w-4xl font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h2 className="max-w-4xl font-display title-large">
               Your Next Stage of Healthcare Growth Starts Here.
             </h2>
             <p className="mt-6 max-w-xl text-lg text-ink-foreground/80">

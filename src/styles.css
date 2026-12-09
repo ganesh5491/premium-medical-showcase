@@ -170,3 +170,22 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
+
+@utility title-large {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.12;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@utility title-section {
+  font-size: clamp(1.875rem, 3.5vw, 3.5rem);
+  line-height: 1.14;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@utility hero-spacing {
+  padding-top: clamp(2.5rem, 10vh, 7rem);
+  padding-bottom: clamp(8rem, 18vh, 12rem);
+}

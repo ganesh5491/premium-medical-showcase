@@ -333,23 +333,23 @@ function Index() {
                 <div
                   key={item.label}
                   className={cn(
-                    "border-border p-6 transition-colors duration-300 hover:bg-mint-soft/45 sm:p-8",
+                    "border-border px-5 py-4 transition-colors duration-300 hover:bg-mint-soft/45 sm:px-6 sm:py-5",
                     i % 2 === 1 && "border-l",
                     i > 1 && "border-t lg:border-t-0",
                     i === 2 && "lg:border-l",
                   )}
                 >
-                  <dd className="font-display text-5xl leading-none text-primary sm:text-6xl">
+                  <dd className="font-display text-3xl leading-none text-primary sm:text-4xl">
                     {"count" in item && item.count !== undefined ? (
                       <CountUp target={item.count} suffix={item.suffix} />
                     ) : (
                       item.figure
                     )}
                   </dd>
-                  <dt className="mt-3 text-sm font-extrabold text-foreground sm:text-base">
+                  <dt className="mt-2 text-sm font-extrabold text-foreground">
                     {item.label}
                   </dt>
-                  <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{item.note}</p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">{item.note}</p>
                 </div>
               ))}
             </dl>

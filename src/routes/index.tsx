@@ -424,7 +424,10 @@ function Index() {
             <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6">
               {solutions.map((s, i) => (
                 <Reveal key={s.title} delay={i * 60} className={cn("h-full", s.span)}>
-                  <article className="card-lift group relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-3xl p-5 text-ink-foreground md:min-h-88 md:p-7">
+                  <article
+                    onClick={(e) => e.currentTarget.toggleAttribute("data-open")}
+                    className="card-lift group relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-3xl p-5 text-ink-foreground max-md:cursor-pointer md:min-h-88 md:p-7"
+                  >
                     <img
                       src={s.img}
                       alt={s.alt}
@@ -436,7 +439,7 @@ function Index() {
                     <div className="absolute inset-0 -z-10 bg-gradient-ink-up" />
                     <span className="font-display text-2xl text-mint">0{i + 1}</span>
                     <h3 className="mt-1 text-xl font-extrabold leading-tight">{s.title}</h3>
-                    <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-foreground/80">
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-foreground/80 max-md:hidden max-md:group-hover:block max-md:group-data-open:block">
                       {s.text}
                     </p>
                   </article>

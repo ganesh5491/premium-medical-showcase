@@ -421,10 +421,10 @@ function Index() {
                 long-term digital authority.
               </p>
             </Reveal>
-            <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6">
               {solutions.map((s, i) => (
                 <Reveal key={s.title} delay={i * 60} className={cn("h-full", s.span)}>
-                  <article className="card-lift group relative isolate flex h-full min-h-88 flex-col justify-end overflow-hidden rounded-3xl p-7 text-ink-foreground">
+                  <article className="card-lift group relative isolate flex h-full min-h-56 flex-col justify-end overflow-hidden rounded-3xl p-5 text-ink-foreground md:min-h-88 md:p-7">
                     <img
                       src={s.img}
                       alt={s.alt}
@@ -442,7 +442,7 @@ function Index() {
                   </article>
                 </Reveal>
               ))}
-              <Reveal delay={240} className="h-full md:col-span-2 lg:col-span-4">
+              <Reveal delay={240} className="hidden h-full md:col-span-2 md:block lg:col-span-4">
                 <Link
                   to="/"
                   hash="audit"

@@ -244,47 +244,65 @@ function Index() {
             fetchPriority="high"
             width={1792}
             height={1008}
-            className="absolute inset-0 -z-20 size-full object-cover object-[78%_center]"
+            className="absolute inset-0 -z-20 size-full object-cover object-center"
           />
-          <div className="absolute inset-0 -z-10 bg-ink/55 lg:hidden" />
-          <div className="absolute inset-0 -z-10 bg-gradient-ink" />
+          <div className="absolute inset-0 -z-10 bg-ink/65" />
+          <div className="absolute inset-0 -z-10 bg-gradient-ink-up" />
           <div className={cn(shell, "hero-spacing")}>
-            <div className="max-w-2xl lg:max-w-[58%] xl:max-w-2xl">
-              <p className="eyebrow inline-flex items-center gap-3 text-mint">
+            <div className="mx-auto max-w-5xl text-center">
+              <p className="eyebrow inline-flex items-center justify-center gap-3 text-mint">
                 <span className="h-px w-10 bg-mint" />
                 Healthcare Digital Growth Partner
+                <span className="h-px w-10 bg-mint" />
               </p>
-              <h1 className="mt-6 font-display title-large">
-                Helping Hospitals &amp; Clinics Attract More{" "}
-                <em className="text-mint">Qualified Patient Enquiries.</em>
+              <h1 className="mt-6 font-sans title-hero tracking-[-0.035em]">
+                <span className="block font-extrabold">Helping Hospitals &amp; Clinics</span>
+                <span className="mt-1 block font-light">
+                  Attract More <em className="title-outline not-italic">Qualified</em>
+                </span>
+                <span className="block font-extrabold">Patient Enquiries.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg">
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg">
                 Strategic Google Ads, SEO and digital marketing solutions designed to help
                 healthcare businesses improve online visibility, attract relevant patient enquiries
                 and grow sustainably.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                {["5+ Years Experience", "100+ Healthcare Clients"].map((chip) => (
-                  <span
-                    key={chip}
-                    className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/25 bg-ink-foreground/10 px-4 py-2 text-sm font-bold backdrop-blur-sm"
-                  >
-                    <Check className="size-4 text-mint" />
-                    {chip}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-7 flex flex-col items-start gap-3 xl:flex-row">
-                <AuditLink>Get Your Free Healthcare Growth Audit</AuditLink>
-                <a href={SITE.phoneHref} className={ctaClass("outlineLight")}>
+              <div className="mt-8 flex flex-col items-center gap-4">
+                <AuditLink variant="aqua" className="[&_svg]:rotate-45">
+                  Get Your Free Healthcare Growth Audit
+                </AuditLink>
+                <a
+                  href={SITE.phoneHref}
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-ink-foreground transition-colors hover:text-mint focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                >
                   <Phone className="size-4 shrink-0" />
                   Schedule a Strategy Call
                 </a>
               </div>
-              <p className="mt-8 max-w-md text-sm text-ink-foreground/65">
+              <p className="mx-auto mt-6 max-w-md text-sm text-ink-foreground/65">
                 Trusted by hospitals, speciality clinics, diagnostic centres and healthcare
                 professionals.
               </p>
+              <div className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-background p-3 pr-5 text-left text-foreground shadow-lift sm:absolute sm:bottom-24 sm:right-5 sm:mt-0 lg:right-10">
+                <div className="flex -space-x-2" aria-hidden="true">
+                  {[solBrand.url, specDerma.url, specDental.url].map((image) => (
+                    <img
+                      key={image}
+                      src={image}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="size-10 rounded-full border-2 border-background object-cover"
+                    />
+                  ))}
+                </div>
+                <div>
+                  <p className="text-xs font-extrabold text-primary">100+ Healthcare Clients</p>
+                  <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                    5+ Years Experience
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>

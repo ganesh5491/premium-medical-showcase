@@ -703,8 +703,8 @@ function Index() {
 
         {/* 10. Lead form */}
         <section id="audit" className="bg-sand py-24 lg:py-32">
-          <div className={shell}>
-            <Reveal className="max-w-3xl">
+          <div className={cn(shell, "grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16")}>
+            <Reveal>
               <p className="eyebrow text-ember">Free growth audit</p>
               <h2 className="mt-4 font-display title-section">
                 Request Your Free Healthcare Growth Audit
@@ -713,22 +713,20 @@ function Index() {
                 Tell us a little about your healthcare business. Our team will connect with you to
                 understand your requirements.
               </p>
-            </Reveal>
-            <div className="mt-10 grid items-start gap-10 lg:mt-12 lg:grid-cols-[6fr_7fr] lg:gap-12">
-              <Reveal className="group hidden overflow-hidden rounded-[2rem] lg:block">
+              <div className="group mt-9 hidden overflow-hidden rounded-[2rem] lg:block">
                 <img
                   src={formImg.url}
                   alt="Smiling doctor holding a tablet in a bright clinic"
                   loading="lazy"
                   width={1104}
                   height={1472}
-                  className="img-zoom aspect-[5/4] w-full object-cover object-top group-hover:scale-[1.04]"
+                  className="img-zoom aspect-[4/5] w-full object-cover object-top group-hover:scale-[1.04]"
                 />
-              </Reveal>
-              <Reveal delay={100} className="lg:mt-4">
-                <AuditForm />
-              </Reveal>
-            </div>
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <AuditForm />
+            </Reveal>
           </div>
         </section>
 

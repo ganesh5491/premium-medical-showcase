@@ -20,7 +20,7 @@ const empty: Values = {
 };
 
 const inputClass =
-  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-sm font-medium text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40";
+  "mt-2 h-12 w-full rounded-xl border border-input bg-background px-4 text-sm font-medium text-foreground transition-colors duration-200 placeholder:text-muted-foreground/70 hover:border-primary/40 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring/40";
 const labelClass = "text-sm font-bold text-foreground";
 
 function ChipGroup({
@@ -50,7 +50,7 @@ function ChipGroup({
           <label
             key={option}
             className={cn(
-              "flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/40",
+              "flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 has-focus-visible:ring-3 has-focus-visible:ring-ring/40",
               value === option
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-input bg-background text-foreground hover:border-primary/50",
@@ -243,7 +243,7 @@ export function AuditForm() {
       <button
         type="submit"
         disabled={!ready || mutation.isPending}
-        className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ember text-base font-extrabold text-ember-foreground shadow-soft transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-70"
+        className="inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-ember text-base font-extrabold text-ember-foreground shadow-soft transition-all duration-300 ease-out hover:-translate-y-0.5 hover:brightness-105 hover:shadow-lift active:translate-y-0 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
       >
         {mutation.isPending ? <Loader2 className="size-5 animate-spin" /> : null}
         Request Free Growth Audit

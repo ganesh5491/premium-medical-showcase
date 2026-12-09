@@ -39,6 +39,7 @@ import specIvf from "@/assets/spec-ivf.jpg.asset.json";
 import whyImg from "@/assets/why.jpg.asset.json";
 import { AuditForm } from "@/components/audit-form";
 import { AuditLink, ctaClass } from "@/components/cta-link";
+import { CountUp, Reveal } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -70,9 +71,9 @@ export const Route = createFileRoute("/")({
 });
 
 const trust = [
-  { figure: "5+", label: "Years of Experience", note: "Healthcare marketing expertise" },
-  { figure: "100+", label: "Hospitals & Clinics", note: "Trusted healthcare businesses" },
-  { figure: "360°", label: "Growth Solutions", note: "Marketing, technology & automation" },
+  { count: 5, suffix: "+", label: "Years of Experience", note: "Healthcare marketing expertise" },
+  { count: 100, suffix: "+", label: "Hospitals & Clinics", note: "Trusted healthcare businesses" },
+  { count: 360, suffix: "°", label: "Growth Solutions", note: "Marketing, technology & automation" },
   { figure: "ROI", label: "Performance Focused", note: "Measurable marketing performance" },
 ];
 
@@ -250,40 +251,55 @@ function Index() {
           <div className="absolute inset-0 -z-10 bg-gradient-ink-up" />
           <div className={cn(shell, "hero-spacing")}>
             <div className="mx-auto max-w-5xl text-center">
-              <p className="eyebrow inline-flex items-center justify-center gap-3 text-mint">
+              <p className="hero-enter eyebrow inline-flex items-center justify-center gap-3 text-mint">
                 <span className="h-px w-10 bg-mint" />
                 Healthcare Digital Growth Partner
                 <span className="h-px w-10 bg-mint" />
               </p>
-              <h1 className="mt-6 font-sans title-hero tracking-[-0.035em]">
+              <h1
+                style={{ animationDelay: "90ms" }}
+                className="hero-enter mt-6 font-sans title-hero tracking-[-0.035em]"
+              >
                 <span className="block font-extrabold">Helping Hospitals &amp; Clinics</span>
                 <span className="mt-1 block font-light">
                   Attract More <em className="title-outline not-italic">Qualified</em>
                 </span>
                 <span className="block font-extrabold">Patient Enquiries.</span>
               </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg">
+              <p
+                style={{ animationDelay: "180ms" }}
+                className="hero-enter mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-foreground/80 sm:text-lg"
+              >
                 Strategic Google Ads, SEO and digital marketing solutions designed to help
                 healthcare businesses improve online visibility, attract relevant patient enquiries
                 and grow sustainably.
               </p>
-              <div className="mt-8 flex flex-col items-center gap-4">
+              <div
+                style={{ animationDelay: "260ms" }}
+                className="hero-enter mt-8 flex flex-col items-center gap-4"
+              >
                 <AuditLink variant="aqua" className="[&_svg]:rotate-45">
                   Get Your Free Healthcare Growth Audit
                 </AuditLink>
                 <a
                   href={SITE.phoneHref}
-                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-ink-foreground transition-colors hover:text-mint focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+                  className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:text-mint focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
                 >
                   <Phone className="size-4 shrink-0" />
                   Schedule a Strategy Call
                 </a>
               </div>
-              <p className="mx-auto mt-6 max-w-md text-sm text-ink-foreground/65">
+              <p
+                style={{ animationDelay: "320ms" }}
+                className="hero-enter mx-auto mt-6 max-w-md text-sm text-ink-foreground/65"
+              >
                 Trusted by hospitals, speciality clinics, diagnostic centres and healthcare
                 professionals.
               </p>
-              <div className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-background p-3 pr-5 text-left text-foreground shadow-lift sm:absolute sm:bottom-24 sm:right-5 sm:mt-0 lg:right-10">
+              <div
+                style={{ animationDelay: "360ms" }}
+                className="hero-enter card-lift mt-8 inline-flex items-center gap-3 rounded-2xl bg-background p-3 pr-5 text-left text-foreground shadow-lift sm:absolute sm:bottom-24 sm:right-5 sm:mt-0 lg:right-10"
+              >
                 <div className="flex -space-x-2" aria-hidden="true">
                   {[solBrand.url, specDerma.url, specDental.url].map((image) => (
                     <img
@@ -297,9 +313,11 @@ function Index() {
                   ))}
                 </div>
                 <div>
-                  <p className="text-xs font-extrabold text-primary">100+ Healthcare Clients</p>
+                  <p className="text-xs font-extrabold text-primary">
+                    <CountUp target={100} suffix="+" /> Healthcare Clients
+                  </p>
                   <p className="mt-1 text-xs font-semibold text-muted-foreground">
-                    5+ Years Experience
+                    <CountUp target={5} suffix="+" /> Years Experience
                   </p>
                 </div>
               </div>
@@ -309,49 +327,57 @@ function Index() {
 
         {/* 2. Trust bar */}
         <section aria-label="Why hospitals trust us" className={cn(shell, "relative z-10 -mt-20")}>
-          <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card shadow-lift lg:grid-cols-4">
-            {trust.map((item, i) => (
-              <div
-                key={item.label}
-                className={cn(
-                  "border-border p-6 sm:p-8",
-                  i % 2 === 1 && "border-l",
-                  i > 1 && "border-t lg:border-t-0",
-                  i === 2 && "lg:border-l",
-                )}
-              >
-                <dd className="font-display text-5xl leading-none text-primary sm:text-6xl">
-                  {item.figure}
-                </dd>
-                <dt className="mt-3 text-sm font-extrabold text-foreground sm:text-base">
-                  {item.label}
-                </dt>
-                <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{item.note}</p>
-              </div>
-            ))}
-          </dl>
+          <Reveal>
+            <dl className="grid grid-cols-2 overflow-hidden rounded-3xl border border-border bg-card shadow-lift lg:grid-cols-4">
+              {trust.map((item, i) => (
+                <div
+                  key={item.label}
+                  className={cn(
+                    "border-border p-6 transition-colors duration-300 hover:bg-mint-soft/45 sm:p-8",
+                    i % 2 === 1 && "border-l",
+                    i > 1 && "border-t lg:border-t-0",
+                    i === 2 && "lg:border-l",
+                  )}
+                >
+                  <dd className="font-display text-5xl leading-none text-primary sm:text-6xl">
+                    {"count" in item && item.count !== undefined ? (
+                      <CountUp target={item.count} suffix={item.suffix} />
+                    ) : (
+                      item.figure
+                    )}
+                  </dd>
+                  <dt className="mt-3 text-sm font-extrabold text-foreground sm:text-base">
+                    {item.label}
+                  </dt>
+                  <p className="mt-1 text-xs text-muted-foreground sm:text-sm">{item.note}</p>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
         </section>
 
         {/* 3. Problem */}
         <section className="py-24 lg:py-32">
           <div className={cn(shell, "grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20")}>
-            <div className="relative">
-              <img
-                src={problemImg.url}
-                alt="Quiet hospital reception with empty waiting chairs"
-                loading="lazy"
-                width={1104}
-                height={1472}
-                className="aspect-[3/4] w-full rounded-[2rem] object-cover"
-              />
-              <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-ink/90 p-6 text-ink-foreground backdrop-blur-sm sm:inset-x-8 sm:bottom-8">
-                <p className="font-display text-2xl leading-snug">
-                  Your hospital deserves a digital growth strategy that works beyond just likes,
-                  clicks and impressions.
-                </p>
+            <Reveal>
+              <div className="group relative overflow-hidden rounded-[2rem]">
+                <img
+                  src={problemImg.url}
+                  alt="Quiet hospital reception with empty waiting chairs"
+                  loading="lazy"
+                  width={1104}
+                  height={1472}
+                  className="img-zoom aspect-[3/4] w-full object-cover group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-ink/90 p-6 text-ink-foreground backdrop-blur-sm transition-transform duration-300 group-hover:-translate-y-1 sm:inset-x-8 sm:bottom-8">
+                  <p className="font-display text-2xl leading-snug">
+                    Your hospital deserves a digital growth strategy that works beyond just likes,
+                    clicks and impressions.
+                  </p>
+                </div>
               </div>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal delay={100}>
               <p className="eyebrow text-ember">The problem</p>
               <h2 className="mt-4 font-display title-section">
                 Getting Website Visitors But Not Enough Patient Enquiries?
@@ -364,7 +390,7 @@ function Index() {
                 {problems.map((problem) => (
                   <li
                     key={problem}
-                    className="flex items-start gap-4 border-b border-border py-4 text-base font-semibold text-foreground"
+                    className="flex items-start gap-4 border-b border-border py-4 text-base font-semibold text-foreground transition-transform duration-200 hover:translate-x-1"
                   >
                     <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ember/15 text-ember">
                       <X className="size-3.5" strokeWidth={3} />
@@ -376,14 +402,14 @@ function Index() {
               <AuditLink variant="primary" className="mt-9">
                 Let's Identify Your Growth Opportunities
               </AuditLink>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* 4. Solutions */}
         <section id="solutions" className="bg-sand py-24 lg:py-32">
           <div className={shell}>
-            <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+            <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="eyebrow text-primary">Our healthcare marketing solutions</p>
                 <h2 className="mt-4 font-display title-section">
@@ -394,44 +420,42 @@ function Index() {
                 An integrated approach to improve visibility, attract relevant enquiries and build
                 long-term digital authority.
               </p>
-            </div>
+            </Reveal>
             <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
               {solutions.map((s, i) => (
-                <article
-                  key={s.title}
-                  className={cn(
-                    "group relative isolate flex min-h-88 flex-col justify-end overflow-hidden rounded-3xl p-7 text-ink-foreground",
-                    s.span,
-                  )}
-                >
-                  <img
-                    src={s.img}
-                    alt={s.alt}
-                    loading="lazy"
-                    width={1472}
-                    height={1104}
-                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 -z-10 bg-gradient-ink-up" />
-                  <span className="font-display text-2xl text-mint">0{i + 1}</span>
-                  <h3 className="mt-1 text-xl font-extrabold leading-tight">{s.title}</h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-foreground/80">
-                    {s.text}
-                  </p>
-                </article>
+                <Reveal key={s.title} delay={i * 60} className={cn("h-full", s.span)}>
+                  <article className="card-lift group relative isolate flex h-full min-h-88 flex-col justify-end overflow-hidden rounded-3xl p-7 text-ink-foreground">
+                    <img
+                      src={s.img}
+                      alt={s.alt}
+                      loading="lazy"
+                      width={1472}
+                      height={1104}
+                      className="img-zoom absolute inset-0 -z-20 size-full object-cover group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 -z-10 bg-gradient-ink-up" />
+                    <span className="font-display text-2xl text-mint">0{i + 1}</span>
+                    <h3 className="mt-1 text-xl font-extrabold leading-tight">{s.title}</h3>
+                    <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-foreground/80">
+                      {s.text}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
-              <Link
-                to="/"
-                hash="audit"
-                className="group flex min-h-88 flex-col justify-between rounded-3xl bg-primary p-7 text-primary-foreground transition-colors hover:bg-primary/90 md:col-span-2 lg:col-span-4 lg:p-10"
-              >
-                <span className="grid size-14 place-items-center self-end rounded-full bg-mint text-ink transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
-                  <ArrowUpRight className="size-6" />
-                </span>
-                <span className="max-w-xl font-display title-large">
-                  Discuss Your Hospital's Growth Strategy
-                </span>
-              </Link>
+              <Reveal delay={240} className="h-full md:col-span-2 lg:col-span-4">
+                <Link
+                  to="/"
+                  hash="audit"
+                  className="card-lift group flex h-full min-h-88 flex-col justify-between rounded-3xl bg-primary p-7 text-primary-foreground transition-colors hover:bg-primary/90 lg:p-10"
+                >
+                  <span className="grid size-14 place-items-center self-end rounded-full bg-mint text-ink transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
+                    <ArrowUpRight className="size-6" />
+                  </span>
+                  <span className="max-w-xl font-display title-large">
+                    Discuss Your Hospital's Growth Strategy
+                  </span>
+                </Link>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -439,7 +463,7 @@ function Index() {
         {/* 5. Who we work with */}
         <section id="specialities" className="bg-ink py-24 text-ink-foreground lg:py-32">
           <div className={shell}>
-            <div className="max-w-3xl">
+            <Reveal className="max-w-3xl">
               <p className="eyebrow text-mint">Who we work with</p>
               <h2 className="mt-4 font-display title-section">
                 Specialized Digital Marketing for Healthcare Businesses.
@@ -448,42 +472,42 @@ function Index() {
                 We understand that every healthcare speciality has different patient acquisition
                 requirements.
               </p>
-            </div>
+            </Reveal>
             <ul className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:pb-10">
               {specialities.map((s, i) => (
-                <li
-                  key={s.name}
-                  className={cn(
-                    "relative isolate overflow-hidden rounded-[1.75rem]",
-                    i % 2 === 1 && "lg:translate-y-10",
-                  )}
-                >
-                  <img
-                    src={s.img}
-                    alt={s.name}
-                    loading="lazy"
-                    width={1104}
-                    height={1472}
-                    className="aspect-[3/4] w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-ink-up" />
-                  <p className="absolute inset-x-4 bottom-4 text-base font-extrabold leading-tight">
-                    {s.name}
-                  </p>
+                <li key={s.name} className={cn(i % 2 === 1 && "lg:translate-y-10")}>
+                  <Reveal delay={i * 55}>
+                    <div className="card-lift group relative isolate overflow-hidden rounded-[1.75rem]">
+                      <img
+                        src={s.img}
+                        alt={s.name}
+                        loading="lazy"
+                        width={1104}
+                        height={1472}
+                        className="img-zoom aspect-[3/4] w-full object-cover group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-ink-up" />
+                      <p className="absolute inset-x-4 bottom-4 text-base font-extrabold leading-tight">
+                        {s.name}
+                      </p>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ul>
-            <p className="mt-12 border-t border-ink-foreground/15 pt-6 text-sm text-ink-foreground/70">
-              Also serving orthopaedic clinics, speciality hospitals and independent healthcare
-              professionals.
-            </p>
+            <Reveal delay={120}>
+              <p className="mt-12 border-t border-ink-foreground/15 pt-6 text-sm text-ink-foreground/70">
+                Also serving orthopaedic clinics, speciality hospitals and independent healthcare
+                professionals.
+              </p>
+            </Reveal>
           </div>
         </section>
 
         {/* 6. Approach */}
         <section id="approach" className="py-24 lg:py-32">
           <div className={cn(shell, "grid gap-14 lg:grid-cols-2 lg:gap-20")}>
-            <div className="lg:sticky lg:top-28 lg:self-start">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
               <p className="eyebrow text-primary">Our strategic approach</p>
               <h2 className="mt-4 font-display title-section">
                 More Than Advertising. A Complete Patient Acquisition Strategy.
@@ -492,28 +516,32 @@ function Index() {
                 We focus on the complete digital journey, from the moment a prospective patient
                 searches online to when they enquire about an appointment.
               </p>
-              <img
-                src={approachImg.url}
-                alt="Marketing consultants and a hospital director in a strategy meeting"
-                loading="lazy"
-                width={1152}
-                height={1440}
-                className="mt-9 aspect-[5/4] w-full rounded-[2rem] object-cover"
-              />
-            </div>
+              <div className="group mt-9 overflow-hidden rounded-[2rem]">
+                <img
+                  src={approachImg.url}
+                  alt="Marketing consultants and a hospital director in a strategy meeting"
+                  loading="lazy"
+                  width={1152}
+                  height={1440}
+                  className="img-zoom aspect-[5/4] w-full object-cover group-hover:scale-[1.04]"
+                />
+              </div>
+            </Reveal>
             <ol className="relative">
               <span className="absolute top-4 bottom-4 left-7 w-px bg-border" aria-hidden="true" />
               {steps.map((step, i) => (
-                <li key={step.title} className="relative flex gap-6 pb-12 last:pb-0">
-                  <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-border bg-card font-display text-2xl text-primary shadow-soft">
-                    {i + 1}
-                  </span>
-                  <div className="pt-2">
-                    <h3 className="font-display text-3xl leading-tight text-foreground">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2 max-w-md text-base text-muted-foreground">{step.text}</p>
-                  </div>
+                <li key={step.title} className="relative pb-12 last:pb-0">
+                  <Reveal delay={i * 70} className="group flex gap-6">
+                    <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-border bg-card font-display text-2xl text-primary shadow-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
+                      {i + 1}
+                    </span>
+                    <div className="pt-2">
+                      <h3 className="font-display text-3xl leading-tight text-foreground">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 max-w-md text-base text-muted-foreground">{step.text}</p>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ol>
@@ -523,36 +551,44 @@ function Index() {
         {/* 7. Why */}
         <section id="why" className="bg-mint-soft py-24 lg:py-32">
           <div className={shell}>
-            <div className="mx-auto max-w-3xl text-center">
+            <Reveal className="mx-auto max-w-3xl text-center">
               <p className="eyebrow text-primary">Why {SITE.name}?</p>
               <h2 className="mt-4 font-display title-section">
                 A Healthcare Growth Partner That Understands Your Business.
               </h2>
-            </div>
+            </Reveal>
             <div className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
               <ul className="space-y-9 lg:text-right">
-                {reasons.slice(0, 3).map((r) => (
+                {reasons.slice(0, 3).map((r, i) => (
                   <li key={r.title}>
-                    <r.icon className="size-7 text-primary lg:ml-auto" />
-                    <h3 className="mt-3 text-lg font-extrabold text-foreground">{r.title}</h3>
-                    <p className="mt-1 text-muted-foreground">{r.text}</p>
+                    <Reveal delay={i * 70}>
+                      <r.icon className="size-7 text-primary lg:ml-auto" />
+                      <h3 className="mt-3 text-lg font-extrabold text-foreground">{r.title}</h3>
+                      <p className="mt-1 text-muted-foreground">{r.text}</p>
+                    </Reveal>
                   </li>
                 ))}
               </ul>
-              <img
-                src={whyImg.url}
-                alt="Hospital administrator shaking hands with a marketing consultant"
-                loading="lazy"
-                width={1152}
-                height={1440}
-                className="mx-auto aspect-[4/5] w-full max-w-sm rounded-t-full rounded-b-[2rem] object-cover shadow-lift"
-              />
+              <Reveal delay={100}>
+                <div className="group mx-auto w-full max-w-sm overflow-hidden rounded-t-full rounded-b-[2rem] shadow-lift">
+                  <img
+                    src={whyImg.url}
+                    alt="Hospital administrator shaking hands with a marketing consultant"
+                    loading="lazy"
+                    width={1152}
+                    height={1440}
+                    className="img-zoom aspect-[4/5] w-full object-cover group-hover:scale-[1.04]"
+                  />
+                </div>
+              </Reveal>
               <ul className="space-y-9">
-                {reasons.slice(3).map((r) => (
+                {reasons.slice(3).map((r, i) => (
                   <li key={r.title}>
-                    <r.icon className="size-7 text-primary" />
-                    <h3 className="mt-3 text-lg font-extrabold text-foreground">{r.title}</h3>
-                    <p className="mt-1 text-muted-foreground">{r.text}</p>
+                    <Reveal delay={i * 70}>
+                      <r.icon className="size-7 text-primary" />
+                      <h3 className="mt-3 text-lg font-extrabold text-foreground">{r.title}</h3>
+                      <p className="mt-1 text-muted-foreground">{r.text}</p>
+                    </Reveal>
                   </li>
                 ))}
               </ul>
@@ -563,7 +599,7 @@ function Index() {
         {/* 8. Clients */}
         <section className="py-24 lg:py-32">
           <div className={shell}>
-            <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
+            <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="eyebrow text-primary">Our clients</p>
                 <h2 className="mt-4 font-display title-section">
@@ -575,46 +611,54 @@ function Index() {
                 strengthen their digital presence and build sustainable patient acquisition
                 systems.
               </p>
-            </div>
-            <div className="relative isolate mt-12 overflow-hidden rounded-[2rem] text-ink-foreground">
-              <img
-                src={clientsImg.url}
-                alt="Doctors and nurses walking through a bright hospital corridor"
-                loading="lazy"
-                width={1904}
-                height={816}
-                className="aspect-[4/5] w-full object-cover sm:aspect-[21/9]"
-              />
-              <div className="absolute inset-0 bg-gradient-ink-up" />
-              <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end gap-x-6 gap-y-2 sm:inset-x-10 sm:bottom-10">
-                <p className="font-display text-8xl leading-[0.85] text-mint sm:text-9xl">100+</p>
-                <div className="pb-1">
-                  <p className="text-xl font-extrabold">Hospitals &amp; Clinics</p>
-                  <p className="text-sm text-ink-foreground/80">
-                    Trusted healthcare businesses we've partnered with.
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="group relative isolate mt-12 overflow-hidden rounded-[2rem] text-ink-foreground">
+                <img
+                  src={clientsImg.url}
+                  alt="Doctors and nurses walking through a bright hospital corridor"
+                  loading="lazy"
+                  width={1904}
+                  height={816}
+                  className="img-zoom aspect-[4/5] w-full object-cover group-hover:scale-[1.03] sm:aspect-[21/9]"
+                />
+                <div className="absolute inset-0 bg-gradient-ink-up" />
+                <div className="absolute inset-x-6 bottom-6 flex flex-wrap items-end gap-x-6 gap-y-2 sm:inset-x-10 sm:bottom-10">
+                  <p className="font-display text-8xl leading-[0.85] text-mint sm:text-9xl">
+                    <CountUp target={100} suffix="+" />
                   </p>
+                  <div className="pb-1">
+                    <p className="text-xl font-extrabold">Hospitals &amp; Clinics</p>
+                    <p className="text-sm text-ink-foreground/80">
+                      Trusted healthcare businesses we've partnered with.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
             <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {clientTypes.map((c) => (
-                <li key={c.name} className="rounded-3xl border border-border bg-card p-7">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground">
-                    <c.icon className="size-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-extrabold text-foreground">{c.name}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{c.note}</p>
+              {clientTypes.map((c, i) => (
+                <li key={c.name}>
+                  <Reveal delay={i * 60} className="h-full">
+                    <div className="card-lift h-full rounded-3xl border border-border bg-card p-7">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground">
+                        <c.icon className="size-6" />
+                      </span>
+                      <h3 className="mt-5 text-lg font-extrabold text-foreground">{c.name}</h3>
+                      <p className="mt-1 text-sm text-muted-foreground">{c.note}</p>
+                    </div>
+                  </Reveal>
                 </li>
               ))}
             </ul>
-            <div className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-border pt-8 xl:flex-row xl:items-center">
+            <Reveal className="mt-12 flex flex-col items-start justify-between gap-5 border-t border-border pt-8 xl:flex-row xl:items-center">
               <p className="font-display text-3xl leading-tight text-foreground">
                 Want to be our next healthcare growth partner?
               </p>
               <AuditLink variant="primary" className="shrink-0">
                 Get Your Free Healthcare Growth Audit
               </AuditLink>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -630,7 +674,7 @@ function Index() {
           />
           <div className="absolute inset-0 -z-10 bg-ink/65" />
           <div className={cn(shell, "grid items-center gap-10 lg:grid-cols-2 lg:gap-16")}>
-            <div>
+            <Reveal>
               <h2 className="font-display title-large">
                 Ready to Grow Your Hospital or Clinic?
               </h2>
@@ -638,27 +682,29 @@ function Index() {
                 Let's identify what's limiting your digital growth and build a strategy to attract
                 more relevant patient enquiries.
               </p>
-            </div>
-            <div className="rounded-[2rem] border border-ink-foreground/20 bg-ink-foreground/10 p-8 backdrop-blur-md sm:p-10">
-              <h3 className="font-display text-3xl leading-tight sm:text-4xl">
-                Get Your Free Healthcare Growth Audit
-              </h3>
-              <p className="mt-4 text-ink-foreground/80">
-                Discover opportunities across Google Ads, SEO, website performance and your patient
-                enquiry journey.
-              </p>
-              <AuditLink className="mt-7">Request Your Free Audit</AuditLink>
-              <p className="mt-5 text-sm text-ink-foreground/70">
-                No-obligation consultation • Personalized growth recommendations
-              </p>
-            </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="card-lift rounded-[2rem] border border-ink-foreground/20 bg-ink-foreground/10 p-8 backdrop-blur-md sm:p-10">
+                <h3 className="font-display text-3xl leading-tight sm:text-4xl">
+                  Get Your Free Healthcare Growth Audit
+                </h3>
+                <p className="mt-4 text-ink-foreground/80">
+                  Discover opportunities across Google Ads, SEO, website performance and your
+                  patient enquiry journey.
+                </p>
+                <AuditLink className="mt-7">Request Your Free Audit</AuditLink>
+                <p className="mt-5 text-sm text-ink-foreground/70">
+                  No-obligation consultation • Personalized growth recommendations
+                </p>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         {/* 10. Lead form */}
         <section id="audit" className="bg-sand py-24 lg:py-32">
           <div className={cn(shell, "grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16")}>
-            <div>
+            <Reveal>
               <p className="eyebrow text-ember">Free growth audit</p>
               <h2 className="mt-4 font-display title-section">
                 Request Your Free Healthcare Growth Audit
@@ -667,37 +713,44 @@ function Index() {
                 Tell us a little about your healthcare business. Our team will connect with you to
                 understand your requirements.
               </p>
-              <img
-                src={formImg.url}
-                alt="Smiling doctor holding a tablet in a bright clinic"
-                loading="lazy"
-                width={1104}
-                height={1472}
-                className="mt-9 hidden aspect-[4/5] w-full rounded-[2rem] object-cover object-top lg:block"
-              />
-            </div>
-            <AuditForm />
+              <div className="group mt-9 hidden overflow-hidden rounded-[2rem] lg:block">
+                <img
+                  src={formImg.url}
+                  alt="Smiling doctor holding a tablet in a bright clinic"
+                  loading="lazy"
+                  width={1104}
+                  height={1472}
+                  className="img-zoom aspect-[4/5] w-full object-cover object-top group-hover:scale-[1.04]"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <AuditForm />
+            </Reveal>
           </div>
         </section>
 
         {/* 11. FAQs */}
         <section id="faqs" className="py-24 lg:py-32">
           <div className={cn(shell, "grid gap-12 lg:grid-cols-[4fr_8fr] lg:gap-20")}>
-            <div>
+            <Reveal>
               <p className="eyebrow text-primary">FAQs</p>
               <h2 className="mt-4 font-display title-section">
                 Frequently Asked Questions
               </h2>
-              <img
-                src={faqImg.url}
-                alt="Stethoscope, laptop and notebook on a doctor's desk"
-                loading="lazy"
-                width={1024}
-                height={1024}
-                className="mt-9 aspect-square w-full max-w-sm rounded-[2rem] object-cover"
-              />
-            </div>
-            <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
+              <div className="group mt-9 max-w-sm overflow-hidden rounded-[2rem]">
+                <img
+                  src={faqImg.url}
+                  alt="Stethoscope, laptop and notebook on a doctor's desk"
+                  loading="lazy"
+                  width={1024}
+                  height={1024}
+                  className="img-zoom aspect-square w-full object-cover group-hover:scale-[1.04]"
+                />
+              </div>
+            </Reveal>
+            <Reveal delay={100}>
+              <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={f.q} value={`faq-${i}`} className="border-border">
                   <AccordionTrigger className="gap-6 py-6 text-left font-display text-2xl leading-snug hover:no-underline sm:text-3xl">
@@ -708,7 +761,8 @@ function Index() {
                   </AccordionContent>
                 </AccordionItem>
               ))}
-            </Accordion>
+              </Accordion>
+            </Reveal>
           </div>
         </section>
 
@@ -723,7 +777,7 @@ function Index() {
             className="absolute inset-0 -z-20 size-full object-cover"
           />
           <div className="absolute inset-0 -z-10 bg-ink/70" />
-          <div className={cn(shell, "flex flex-col items-center")}>
+          <Reveal className={cn(shell, "flex flex-col items-center")}>
             <h2 className="max-w-4xl font-display title-large">
               Your Next Stage of Healthcare Growth Starts Here.
             </h2>
@@ -748,7 +802,7 @@ function Index() {
               <Phone className="size-4 shrink-0" />
               Talk to Our Healthcare Growth Team
             </a>
-          </div>
+          </Reveal>
         </section>
       </main>
       <SiteFooter />

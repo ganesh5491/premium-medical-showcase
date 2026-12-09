@@ -756,10 +756,10 @@ function Index() {
               <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={f.q} value={`faq-${i}`} className="border-border">
-                  <AccordionTrigger className="gap-6 py-6 text-left font-display text-2xl leading-snug hover:no-underline sm:text-3xl">
+                  <AccordionTrigger className="gap-4 py-4 text-left font-display text-lg leading-snug hover:no-underline sm:text-xl">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="max-w-2xl pb-7 text-base leading-relaxed text-muted-foreground">
+                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-relaxed text-muted-foreground">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

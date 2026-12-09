@@ -724,7 +724,7 @@ function Index() {
                 />
               </div>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={100} className="lg:mt-16">
               <AuditForm />
             </Reveal>
           </div>

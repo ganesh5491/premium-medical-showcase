@@ -533,13 +533,13 @@ function Index() {
             <ol className="relative">
               <span className="absolute top-4 bottom-4 left-7 w-px bg-border" aria-hidden="true" />
               {steps.map((step, i) => (
-                <li key={step.title} className="relative pb-8 last:pb-0">
+                <li key={step.title} className="relative pb-8 last:pb-0 md:pb-12">
                   <Reveal delay={i * 70} className="group flex gap-6">
                     <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-border bg-card font-display text-2xl text-primary shadow-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
                       {i + 1}
                     </span>
                     <div className="pt-2">
-                      <h3 className="font-display text-xl leading-tight text-foreground">
+                      <h3 className="font-display text-xl leading-tight text-foreground md:text-3xl">
                         {step.title}
                       </h3>
                       <p className="mt-2 max-w-md text-base text-muted-foreground">{step.text}</p>
@@ -756,10 +756,10 @@ function Index() {
               <Accordion type="single" collapsible defaultValue="faq-0" className="w-full">
               {faqs.map((f, i) => (
                 <AccordionItem key={f.q} value={`faq-${i}`} className="border-border">
-                  <AccordionTrigger className="gap-4 py-4 text-left font-display text-lg leading-snug hover:no-underline sm:text-xl">
+                  <AccordionTrigger className="gap-4 py-4 text-left font-display text-lg leading-snug hover:no-underline md:gap-6 md:py-6 md:text-3xl">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-relaxed text-muted-foreground">
+                  <AccordionContent className="max-w-2xl pb-5 text-sm leading-relaxed text-muted-foreground md:pb-7 md:text-base">
                     {f.a}
                   </AccordionContent>
                 </AccordionItem>

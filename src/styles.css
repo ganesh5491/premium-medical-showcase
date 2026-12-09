@@ -78,7 +78,7 @@
   --color-ember: var(--ember);
   --color-ember-foreground: var(--ember-foreground);
   --color-sand: var(--sand);
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: var(--font-sans);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --shadow-soft: var(--elev-soft);
   --shadow-lift: var(--elev-lift);

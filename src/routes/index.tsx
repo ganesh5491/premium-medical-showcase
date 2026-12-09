@@ -533,13 +533,13 @@ function Index() {
             <ol className="relative">
               <span className="absolute top-4 bottom-4 left-7 w-px bg-border" aria-hidden="true" />
               {steps.map((step, i) => (
-                <li key={step.title} className="relative pb-12 last:pb-0">
+                <li key={step.title} className="relative pb-8 last:pb-0">
                   <Reveal delay={i * 70} className="group flex gap-6">
                     <span className="relative z-10 grid size-14 shrink-0 place-items-center rounded-full border border-border bg-card font-display text-2xl text-primary shadow-soft transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-primary/40 group-hover:bg-primary group-hover:text-primary-foreground">
                       {i + 1}
                     </span>
                     <div className="pt-2">
-                      <h3 className="font-display text-3xl leading-tight text-foreground">
+                      <h3 className="font-display text-xl leading-tight text-foreground">
                         {step.title}
                       </h3>
                       <p className="mt-2 max-w-md text-base text-muted-foreground">{step.text}</p>
